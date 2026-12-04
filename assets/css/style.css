@@ -74,3 +74,25 @@ h1,h2{color:#fff0c6;text-shadow:0 0 18px #7bdfff55,0 0 42px #8b7aff55,0 4px 22px
 .eyebrow,.date-stamp,.event-label{font-family:'Orbitron','DM Sans',sans-serif}
 .envelope-screen .content:after{content:"♪  ♫  ♪";display:block;margin:18px auto 0;color:#a9edff;font:22px 'Cormorant Garamond',serif;letter-spacing:1.1em;text-shadow:0 0 16px #61dfff;animation:fluteNotes 3.5s ease-in-out infinite}
 @keyframes fluteNotes{0%,100%{opacity:.45;transform:translateY(4px)}50%{opacity:1;transform:translateY(-5px)}}
+
+/* MOBILE PERFORMANCE PASS: keep the cosmic look, reduce continuous work */
+@media (max-width: 700px) {
+  .screen::before,.screen::after { animation:none!important; filter:none!important; box-shadow:none!important; }
+  .bg { animation:none!important; filter:brightness(.72) saturate(.86)!important; transform:none!important; }
+  .glow { background:radial-gradient(ellipse at 50% 35%,rgba(58,169,223,.10),transparent 58%)!important; }
+  .quote-panel { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+  .cosmic-star,.cosmic-orb { display:none!important; animation:none!important; }
+  .content,.gallery .photo-card { animation:none!important; }
+  .photo-card,.photo-card img { transition:none!important; }
+  .photo-card:hover,.photo-card:hover img { transform:none!important; }
+  .feather { animation:none!important; }
+  .envelope,.env-letter,.env-flap,.seal { transition-duration:.45s!important; }
+  .screen.active { animation:mobilePageIn .28s ease-out both!important; }
+  @keyframes mobilePageIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+}
+@media (min-width:701px) {
+  .cosmic-star,.cosmic-orb { display:none!important; }
+  .bg { animation:none!important; }
+  .quote-panel { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+}
+html { scroll-behavior:auto; }
