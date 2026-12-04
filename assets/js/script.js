@@ -1,11 +1,14 @@
 const pages=[...document.querySelectorAll('.screen')];
 const bars=[...document.querySelectorAll('#progress span')];
+const env=document.getElementById('envelope');
 let index=0;
 function prepareGallery(){
   document.querySelectorAll('.photo-card').forEach((card,i)=>card.style.setProperty('--card-i',i));
 }
 function show(n){
   index=Math.max(0,Math.min(pages.length-1,n));
+  // Returning to the opening page must restore the sealed envelope.
+  if(index===0) env.classList.remove('open');
   pages.forEach((page,i)=>page.classList.toggle('active',i===index));
   bars.forEach((bar,i)=>bar.classList.toggle('on',i===index));
   document.getElementById('controls').classList.toggle('show',index!==0);
@@ -16,7 +19,6 @@ function show(n){
 }
 document.getElementById('back').addEventListener('click',()=>show(index-1));
 document.getElementById('next').addEventListener('click',()=>show(index===pages.length-1?0:index+1));
-const env=document.getElementById('envelope');
 function openEnvelope(){
   if(env.classList.contains('open'))return;
   env.classList.add('open');
