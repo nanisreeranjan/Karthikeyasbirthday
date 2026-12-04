@@ -96,3 +96,17 @@ h1,h2{color:#fff0c6;text-shadow:0 0 18px #7bdfff55,0 0 42px #8b7aff55,0 4px 22px
   .quote-panel { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
 }
 html { scroll-behavior:auto; }
+
+/* FINAL LOW-END ANDROID MODE: stop every decorative loop */
+*,*::before,*::after{animation:none!important;filter:none!important;scroll-behavior:auto!important}
+.screen.active{animation:pageFade .18s ease-out both!important}
+@keyframes pageFade{from{opacity:.72}to{opacity:1}}
+.envelope{filter:none!important;transition:none!important}
+.env-flap{transition:transform .42s ease!important;filter:none!important}
+.env-letter{transition:transform .42s ease!important}
+.seal{transition:opacity .18s ease!important;box-shadow:0 2px 6px #0005!important}
+.screen::before,.screen::after,.envelope-screen::before,.envelope-screen::after,.content::after{display:none!important;content:none!important}
+.bg{animation:none!important;filter:none!important;transform:none!important}
+.quote-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 8px 20px #0004!important}
+.photo-card,.photo-card img{transition:none!important;transform:none!important;box-shadow:0 6px 14px #0004!important}
+.cosmic-star,.cosmic-orb{display:none!important}
